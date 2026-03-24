@@ -1,0 +1,64 @@
+{
+  "name": "sanctum-code-monitor",
+  "displayName": "SANCTUM Code Monitor",
+  "description": "Real-time AI code analysis powered by SANCTUM — local, private, instant",
+  "version": "1.0.0",
+  "publisher": "sanctum-ai",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "icon": "icon.png",
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sanctum.connect",
+        "title": "SANCTUM: Connect to Code Monitor"
+      },
+      {
+        "command": "sanctum.disconnect",
+        "title": "SANCTUM: Disconnect"
+      },
+      {
+        "command": "sanctum.analyzeNow",
+        "title": "SANCTUM: Analyze Current File Now"
+      },
+      {
+        "command": "sanctum.toggleAutoAnalyze",
+        "title": "SANCTUM: Toggle Auto-Analyze"
+      }
+    ],
+    "configuration": {
+      "title": "SANCTUM Code Monitor",
+      "properties": {
+        "sanctum.serverUrl": {
+          "type": "string",
+          "default": "ws://localhost:8080/ws/code-monitor",
+          "description": "SANCTUM backend WebSocket URL"
+        },
+        "sanctum.autoAnalyze": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-analyze on every keystroke (debounced)"
+        },
+        "sanctum.showInlineErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show errors as VS Code diagnostics (underlines)"
+        },
+        "sanctum.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show browser-style notifications for errors"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.10"
+  }
+}
